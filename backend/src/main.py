@@ -5,7 +5,7 @@ import pandas as pd
 from dotenv import load_dotenv
 import os
 import sys
-from db import execute_query
+from .db import execute_query
 
 
 # parent_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
