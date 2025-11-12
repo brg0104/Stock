@@ -1,5 +1,7 @@
 // utils/api.ts
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
+
 export interface StockData {
     Date: string;
     Open: number;
@@ -20,7 +22,7 @@ export interface StockData {
   
   export async function fetchLatestData(): Promise<LatestDataResponse> {
     try {
-      const response = await fetch("http://localhost:8000/latest-data");
+      const response = await fetch(`${API_URL}/latest-data`);
       if (!response.ok) {
         throw new Error(`Error: ${response.statusText}`);
       }
@@ -38,7 +40,7 @@ export async function fetchStockData(
   ): Promise<StockDataResponse> {
     try {
       const response = await fetch(
-        `http://localhost:8000/stock-data/${stockname}/${period}`
+        `${API_URL}/stock-data/${stockname}/${period}`
       );
       if (!response.ok) {
         throw new Error(`Error: ${response.statusText}`);
@@ -49,7 +51,3 @@ export async function fetchStockData(
       throw error;
     }
   }
-
-
-  
-  
